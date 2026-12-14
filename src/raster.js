@@ -24,7 +24,7 @@ export async function loadMesh({file,axes=[1,2,3],length=4.46,light=1,wheels,coc
   }
   let color=m.color.clone().convertLinearToSRGB().toArray().map(x=>255*x)
   if(/glass|windows/i.test(m.name))color=[34,58,77]
-  meshes.push({pos,norm,screen:new Float32Array(pos.length),uv:g.attributes.uv?.array,map:maps.get(image),color,indices:g.index?.array||Uint32Array.from({length:p.length/3},(_,i)=>i)})
+  meshes.push({shift:obj.userData.shift,lid:obj.userData.lid,pos,norm,screen:new Float32Array(pos.length),uv:g.attributes.uv?.array,map:maps.get(image),color,indices:g.index?.array||Uint32Array.from({length:p.length/3},(_,i)=>i)})
  })
  if(!meshes.length)throw Error('Missing mesh')
  const factor=length/(max[0]-min[0]),center=min.map((x,k)=>k===1?x:(x+max[k])/2)
@@ -49,7 +49,7 @@ export async function loadMesh({file,axes=[1,2,3],length=4.46,light=1,wheels,coc
  }
  const canvas=document.createElement('canvas'),context=canvas.getContext('2d')
  let buf,depth
- return function render(ctx,{w,h,az,el,scale,cy,paint,alpha,xray,moving}){
+ return function render(ctx,{w,h,az,el,scale,cy,paint,alpha,xray,moving,spread=0,lid=false}){
  const ratio=Math.min(devicePixelRatio,moving?820/w:1550/w,Math.sqrt(1500000/w/h))
  const W=Math.round(w*ratio),H=Math.round(h*ratio)
  if(W<1||H<1)return
@@ -60,9 +60,11 @@ export async function loadMesh({file,axes=[1,2,3],length=4.46,light=1,wheels,coc
  pixels.fill(0);depth.fill(-Infinity)
  const C=Math.cos(az),S=Math.sin(az),U=Math.cos(el),V=Math.sin(el),f=ratio*scale
  const [red,green,blue]=paint.slice(1).match(/../g).map(a=>parseInt(a,16)/195)
- for(const {pos,norm,screen:q,indices:I,uv,map,color} of meshes){
+ for(const {pos,norm,screen:q,indices:I,uv,map,color,shift,lid:cover} of meshes){
+ if(cover&&!lid)continue
+ const mx=shift?shift[0]*spread:0,my=shift?shift[1]*spread:0,mz=shift?shift[2]*spread:0
  for(let i=0;i<pos.length;i+=3){
- let x=pos[i],y=pos[i+1]-.66,z=pos[i+2],z1=z*C-x*S
+ let x=pos[i]+mx,y=pos[i+1]-.66+my,z=pos[i+2]+mz,z1=z*C-x*S
  q[i]=W*.5+f*(x*C+z*S);q[i+1]=cy*ratio+f*(z1*V-y*U);q[i+2]=y*V+z1*U
  }
  for(let i=0;i<I.length;i+=3){

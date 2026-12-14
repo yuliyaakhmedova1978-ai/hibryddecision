@@ -56,12 +56,10 @@ o.textContent=fields.every(x=>x.checkValidity()&&x.value!=='')?(i?500+a*200:a*b*
 }
 box.oninput()
 })
-if($('#start'))$('#start').onclick=async e=>{
-let button=e.currentTarget;button.disabled=true;button.textContent="Ładowanie 3D…"
-try{(await import('./lab')).run($('#view'),$('#controls'));button.hidden=true}
-catch{(await import('./fallback')).fallback($('#view'),$('#controls'));button.hidden=true}
-}
-
+if($('#priusLab'))import('./lab').then(m=>m.run($('#priusLab'))).catch(()=>{
+ $('#labStatus').textContent='Widok 3D niedostępny. Poniżej znajdziesz zdjęcia obu baterii.'
+ $('#priusLab fieldset').hidden=true
+})
 const library=$('#knowledge')
 if(library){
  const field=library.querySelector('input')

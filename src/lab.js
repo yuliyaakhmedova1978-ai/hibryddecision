@@ -1,69 +1,79 @@
-import * as T from 'three'
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
-export function run(view,controls){
- const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
- renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.8))
- renderer.toneMapping=T.ACESFilmicToneMapping
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,100)
- const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer)
- scene.environment=pmrem.fromScene(room,.05).texture
- room.dispose();pmrem.dispose()
- const orbit=new OrbitControls(camera,renderer.domElement)
- orbit.enablePan=false;orbit.minDistance=4;orbit.maxDistance=40
- camera.position.set(4,5.5,9)
- for(const [x,y,z,color,power] of [[4,4,3,0xffeee0,2],[-5,1,1,0x369aff,4],[2,2,-6,0xff5605,5]]){
- const key=new T.DirectionalLight(color,power)
- key.position.set(x,y,z);scene.add(key)
+import {loadMesh} from './raster'
+import {priusPack} from './priusPack'
+export async function run(root){
+ const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
+ const panels=all('.packPanel'),canvases=all('canvas'),range=q('input'),status=q('#labStatus')
+ const renderers=await Promise.all([true,false].map(lithium=>loadMesh({cockpit:priusPack(lithium),length:6})))
+ let az=-.45,el=.82,zoom=1,mode=new URLSearchParams(location.search).get('pack')==='both'?2:0,photos=false,drag=null,frame=0,timer
+ function render(moving=false){
+  const spread=Number(range.value)/100,lid=q('#lid').getAttribute('aria-pressed')==='true'
+  canvases.forEach((canvas,i)=>{
+   if(photos||panels[i].hidden)return
+   const w=canvas.clientWidth,h=canvas.clientHeight
+   if(!w||!h)return
+   const d=Math.min(2,devicePixelRatio)
+   if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+   }
+   const ctx=canvas.getContext('2d')
+   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+   const L=6.4+spread*3.4,D=2.55+spread*.9,H=1.48+spread*(lid?3.5:2.55)
+   const x=Math.abs(Math.cos(az)),z=Math.abs(Math.sin(az))
+   const scale=.92*zoom*Math.min(w/(L*x+D*z),h/((L*z+D*x)*Math.abs(Math.sin(el))+H*Math.cos(el)))
+   const cy=h/2+scale*spread*(lid?.76:.27)*Math.cos(el)
+   renderers[i](ctx,{w,h,az,el,scale,cy,paint:'#c3c3c3',moving,spread,lid})
+  })
  }
- const pack=new T.Group();scene.add(pack)
- const metal=(color,metalness=.7,roughness=.28,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive})
- const dark=metal(0x192331),silver=metal(0xb1c4d5),copper=metal(0xe06924,.8),fire=metal(0xff6909,.42,.3,0x9a2100),ice=metal(0x28baff,.4,.3,0x0052b8)
- const cell=new T.Group()
- function part(geometry,material,x,y,z){
- const m=new T.Mesh(geometry,material)
- m.position.set(x,y,z);cell.add(m);return m
+ function queue(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;render(true)})
+  clearTimeout(timer);timer=setTimeout(()=>render(),145)
  }
- const box=(dims,...args)=>part(new RoundedBoxGeometry(...dims,1,.018),...args)
- box([.206,1.44,2.7],dark,0,0,0)
- box([.194,1.26,2.74],silver,0,0,0)
- box([.201,.055,2.66],silver,0,.739,0)
- for(let z of [-1,1]){
- box([.197,.12,.038],fire,0,.46,z*1.371)
- box([.19,.075,.36],dark,0,.798,z*1.03)
- part(new T.CylinderGeometry(.076,.076,.085,16),copper,0,.875,z*1.03)
- part(new T.CylinderGeometry(.059,.059,.045,6),silver,0,.936,z*1.03)
+ function update(){
+  panels.forEach((panel,i)=>{
+   panel.hidden=mode!==2&&i!==mode
+   panel.querySelector('img').hidden=!photos;canvases[i].hidden=photos
+  })
+  all('[data-pack]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
+  q('.packPair').classList.toggle('both',mode===2)
+  q('#photoMode').textContent=photos?'Wróć do 3D':'Zdjęcia Allegro'
+  q('.packTools').hidden=photos
+  status.textContent=photos?'Zdjęcia HybridServicePL · różne ujęcia i skale.':(mode===2?'Oba modele obracają się razem. ':'')+'Przeciągnij, aby obrócić. Użyj + i −, aby zmienić skalę.'
+  q('#lid').textContent=q('#lid').getAttribute('aria-pressed')==='true'?'Zdejmij pokrywę':'Pokaż pokrywę'
+  q('#percent').textContent=range.value+'%'
+  render()
  }
- for(let i=0;i<28;i++){
- const c=cell.clone()
- pack.add(c)
- for(let z of [-1,1]){
- const band=new T.Mesh(new T.BoxGeometry(.185,.025,.27),z*(i%2?1:-1)>0?fire:ice)
- band.position.set(0,.777,.64*z);c.add(band)
+ all('[data-pack]').forEach((b,i)=>b.onclick=()=>{mode=i;update()})
+ q('#photoMode').onclick=()=>{photos=!photos;update()}
+ q('#lid').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));update()}
+ q('#resetLab').onclick=()=>{cancelAnimationFrame(tween);az=-.45;el=.82;zoom=1;range.value=0;q('#lid').setAttribute('aria-pressed','false');update()}
+ let tween
+ function separate(goal){
+  cancelAnimationFrame(tween)
+  const from=Number(range.value),start=performance.now()
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){range.value=goal;update();return}
+  function step(now){
+   const t=Math.min(1,(now-start)/530)
+   range.value=Math.round(from+(goal-from)*t*t*(3-2*t))
+   q('#percent').textContent=range.value+'%'
+   queue()
+   if(t<1)tween=requestAnimationFrame(step)
+  }
+  tween=requestAnimationFrame(step)
  }
+ all('[data-separate]').forEach(b=>b.onclick=()=>separate(Number(b.dataset.separate)))
+ range.oninput=()=>{cancelAnimationFrame(tween);q('#percent').textContent=range.value+'%';queue()}
+ function move(dx,dy,k=1){az+=dx;el=Math.max(-1.57,Math.min(1.57,el+dy));zoom=Math.min(3,Math.max(.55,zoom*k));queue()}
+ all('[data-move]').forEach(b=>b.onclick=()=>move(...b.dataset.move.split(',').map(Number)))
+ for(const c of canvases){
+  c.onpointerdown=e=>{if(!e.isPrimary)return;c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.pointerId]}
+  c.onpointermove=e=>{if(drag&&drag[2]===e.pointerId){move((e.clientX-drag[0])*.012,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY,e.pointerId]}}
+  c.onlostpointercapture=()=>{drag=null}
+  c.onkeydown=e=>{
+   const args={ArrowRight:[.15,0],ArrowLeft:[-.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15],'+':[0,0,1.15],'-':[0,0,1/1.15]}[e.key]
+   if(Array.isArray(args)){e.preventDefault();move(...args)}
+  }
  }
- const end=new T.Group()
- function endPart(geom,mat,x,y,z){const obj=new T.Mesh(geom,mat);obj.position.set(x,y,z);end.add(obj);return obj}
- endPart(new RoundedBoxGeometry(.13,1.58,2.9,2,.055),dark,0,0,0)
- endPart(new RoundedBoxGeometry(.07,1.34,2.64,2,.035),silver,.07,0,0)
- for(let i=-5;i<=5;i++)endPart(new T.BoxGeometry(.04,1.12,.098),dark,.11,0,i*.197)
- for(let z of [-1,1])for(let y of [-1,1])endPart(new T.CylinderGeometry(.08,.08,.07,6),copper,.12,y*.65,z*1.26).rotation.z=Math.PI/2
- const other=end.clone();other.rotation.y=Math.PI;scene.add(end,other)
- const render=()=>renderer.render(scene,camera)
- orbit.addEventListener('change',render)
- function layout(){
- const step=.222+controls.querySelector('input').value*.00185
- pack.children.forEach((c,i)=>c.position.x=(i-13.5)*step)
- end.position.x=14*step+.09;other.position.x=-end.position.x
- const w=view.clientWidth,h=view.clientHeight
- if(!w||!h)return
- camera.aspect=w/h
- camera.position.setLength(Math.max(8.7,Math.hypot(end.position.x,1.6)*3.58/Math.min(1.48,camera.aspect)))
- camera.updateProjectionMatrix();renderer.setSize(w,h);orbit.update();render()
- }
- view.replaceChildren(renderer.domElement);controls.hidden=false
- controls.oninput=layout
- controls.querySelector('button').onclick=()=>{camera.position.applyAxisAngle(new T.Vector3(0,1,0),Math.PI/4);orbit.update();render()}
- new ResizeObserver(layout).observe(view);layout()
+ q('fieldset').disabled=false
+ new ResizeObserver(queue).observe(q('.packPair'))
+ update()
 }

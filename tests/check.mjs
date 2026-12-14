@@ -73,3 +73,17 @@ for(const id of used){
 }
 console.log('Photos',used.size,'Unused',Object.keys(photos).filter(x=>!used.has(+x)))
 for(const field of ['body','cabin','zone','link'])console.log(field,profiles.filter(p=>p[field]!=null).length)
+
+import {priusPack} from '../src/priusPack.js'
+for(const lithium of [true,false]){
+ const parts=priusPack(lithium).children
+ assert.ok(parts.some(m=>m.userData.lid))
+ assert.ok(parts.some(m=>m.userData.shift[1]<0))
+ assert.equal(parts.filter(m=>m.geometry.parameters.width===.149).length,lithium?0:28)
+ assert.equal(parts.filter(m=>m.geometry.parameters.width===2.17).length,lithium?4:0)
+ for(const m of parts){
+  assert.ok(m.userData.shift.every(Number.isFinite))
+  assert.ok(m.geometry.attributes.position.array.every(Number.isFinite))
+ }
+}
+console.log('Prius III Li-ion and NiMH meshes OK')

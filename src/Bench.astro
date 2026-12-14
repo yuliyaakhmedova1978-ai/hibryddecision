@@ -1,0 +1,79 @@
+<section id="priusLab">
+ <small translate="no">Toyota Prius III · ZVW30</small>
+ <h2>Bateria Priusa III <span>Li-ion czy NiMH?</span></h2>
+ <fieldset disabled>
+ <legend>Wybierz baterię do porównania</legend>
+ <div class="packTabs">
+  <button data-pack="li" aria-pressed="true">Li-ion Panasonic</button>
+  <button data-pack="ni" aria-pressed="false">NiMH</button>
+  <button data-pack="both" aria-pressed="false">Porównaj obie</button>
+  <button id="photoMode">Zdjęcia Allegro</button>
+ </div>
+ <div class="packPair">
+ {['Li-ion · Panasonic','NiMH · 28 modułów'].map((name,i)=><div class="packPanel" hidden={i===1}>
+  <b translate="no">{name}</b>
+  <canvas tabindex="0" aria-label={name+' · obrót strzałkami, zoom klawiszami plus i minus'}></canvas>
+  <img hidden loading="lazy" src={i?'/models/al47_0.webp':'/models/pack-full.webp'} alt={'HybridServicePL · '+name}/>
+  <div>{i?'Kaseta NiMH · 28 modułów po 7,2 V · 201,6 V':'Modernizacja Li-ion · dwa rzędy pod pomarańczowymi osłonami'}</div>
+ </div>)}
+ </div>
+ <div class="packTools">
+  <div class="packRow">
+   <button data-move="-.52,0" aria-label="Obróć w lewo">↶</button>
+   <button data-move=".52,0" aria-label="Obróć w prawo">↷</button>
+   <button data-move="0,0,.8" aria-label="Oddal">−</button>
+   <button data-move="0,0,1.25" aria-label="Przybliż">+</button>
+   <button id="resetLab">Reset</button>
+   <button id="lid" aria-pressed="false">Pokaż pokrywę</button>
+  </div>
+  <div class="packRow">
+   <button data-separate="0">Złóż</button>
+   <label>Rozłożenie <span id="percent">0%</span><input type="range" min="0" max="100" value="0"/></label>
+   <button data-separate="100">Rozłóż</button>
+  </div>
+ </div>
+ </fieldset>
+ <div id="labStatus" role="status">Ładowanie modeli 3D…</div>
+ <p>Modele poglądowe na podstawie zdjęć HybridServicePL. Na zdjęciu NiMH widać samą kasetę. Obudowa i elektronika w tym widoku są rekonstrukcją. Rozsunięcie warstw pokazuje budowę, nie kolejność demontażu. Zgodność zestawu i pochodzenie ogniw potwierdź przed zakupem.</p>
+ <a href="#porownanie">Dane porównawcze Toyoty dla Yarisa ↓</a>
+</section>
+<style>
+#priusLab{--line:#ffffff24;background:linear-gradient(125deg,#15191e,#08090c);padding:clamp(14px,2.1vw,36px);border:1px solid var(--line);border-radius:24px}
+#priusLab h2{margin:12px 0 22px;line-height:1.13}
+#priusLab span{color:var(--o)}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+.packTabs,.packRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{border-radius:25px;padding:10px 16px;justify-content:center;min-height:44px;background:#1b2028;border:1px solid var(--line);font-size:14px;font-weight:750}
+button:hover{border-color:var(--o)}
+#priusLab button[aria-pressed=true],[data-separate="100"]{background:var(--o);color:#110900!important}
+#photoMode{margin-left:auto;color:#ffaf75}
+.packPair{margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+.packPanel{border-radius:18px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 65%,#5525087a,transparent 71%),linear-gradient(145deg,#14191f,#030507);padding:16px}
+.packPanel:nth-child(2){background:radial-gradient(ellipse at 50% 65%,#14466c80,transparent 71%),#070d14}
+.packPanel b{color:#ff994e;letter-spacing:.04em}
+.packPanel:nth-child(2) b{color:#6ed1ff}
+canvas,img{display:block;width:100%;height:clamp(285px,30vw,510px);object-fit:contain;touch-action:none;cursor:grab}
+img{touch-action:auto;cursor:default}
+canvas:active{cursor:grabbing}
+.packPanel div,#labStatus,#priusLab p{color:#bfc7d4;font-size:14px;line-height:1.55}
+#priusLab p{margin:10px 0}
+#labStatus{margin-top:12px}
+.packTools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.packRow:last-child{flex:1;min-width:min(100%,375px)}
+[data-move]{font-size:22px;padding:4px;width:44px}
+label{flex:1;margin:0;font-size:13px;text-align:center}
+input{accent-color:var(--o);padding:0;margin:4px 0 0}
+@media(max-width:760px){
+ .packTabs{display:grid;grid-template-columns:1fr 1fr}
+ #photoMode{margin:0}
+ button{padding:7px 9px;font-size:13px}
+ .both{grid-template-columns:minmax(0,1fr)}
+ .packPanel{padding:10px}
+ canvas,img{height:clamp(184px,58vw,290px)}
+ .both canvas,.both img{height:clamp(145px,44vw,240px)}
+ .packPanel div{font-size:12px}
+ .packRow{gap:5px;justify-content:center}
+}
+</style>

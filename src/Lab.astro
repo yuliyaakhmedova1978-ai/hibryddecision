@@ -1,4 +1,5 @@
 ---
+import Bench from './Bench.astro'
 import {wa} from './data'
 const metrics=[
  ['Masa baterii','−12 kg','Lżejszy i mniejszy pakiet mieści się pod tylną kanapą.'],
@@ -7,23 +8,7 @@ const metrics=[
 ]
 ---
 <section class="labHD">
- <div class="exhibit">
-  <div class="intro">
-   <small>Toyota · Lexus</small>
-   <h2>Co daje zmiana<br/> z NiMH na <span>Li-ion?</span></h2>
-   <p>Mniejsza masa, większy prąd ładowania i więcej wsparcia przy ruszaniu. Zobacz, co zmieniła Toyota w Yarisie Hybrid.</p>
-   <a class="contact" href="#porownanie">Porównaj baterie ↓</a>
-  </div>
-  <div class="labstage">
-   <div id="view"><img src="/t2.webp" alt="Ilustracja rozłożonych modułów baterii"/></div>
-   <button id="start">◈　Uruchom model 3D</button>
-   <div hidden id="controls">
-    <label>Rozstaw modułów<input type="range" min="0" max="100" value="12"/></label>
-    <button>Obróć o 45°</button>
-   </div>
-   <div class="hint">Model 3D · 28 modułów NiMH · schemat poglądowy</div>
-  </div>
- </div>
+ <Bench/>
  <div id="porownanie">
   <small>Yaris Hybrid · 2020</small>
   <h2>Dwie generacje, dwie baterie</h2>
@@ -70,23 +55,11 @@ const metrics=[
 <style>
 body .page:has(.labHD){padding-top:2vw}
 body .page:has(.labHD)>h1{font-size:clamp(30px,3vw,60px);margin:18px 0}
-.exhibit,.duo,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.exhibit,.metrics>div,.duo>div,.safe{background:linear-gradient(120deg,#15191f,#090b10);border:1px solid #ffffff24;border-radius:24px;padding:clamp(20px,2.4vw,48px)}
-.exhibit{grid-template-columns:4fr 6fr;align-items:center;background:radial-gradient(ellipse at 82% 55%,#59230d69,transparent 46%),linear-gradient(125deg,#16191e,#030406 62%);overflow:hidden}
+.duo,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.metrics>div,.duo>div,.safe{background:linear-gradient(120deg,#15191f,#090b10);border:1px solid #ffffff24;border-radius:24px;padding:clamp(20px,2.4vw,48px)}
 .labHD h2{margin:18px 0;line-height:1.13;text-wrap:balance}
-.intro h2{font-size:clamp(32px,3.8vw,82px)}
-.intro span,.metrics strong{color:var(--o)}
 .labHD p{font-size:clamp(16px,1.08vw,21px);line-height:1.65;max-width:76ch;margin:16px 0}
 .labHD .contact{color:black;margin:24px 0 0;text-decoration:none}
-.labstage{min-width:0;text-align:center}
-.labstage #view{height:clamp(270px,25vw,560px);margin:0;background:radial-gradient(ellipse at 50% 70%,#ff670f1a,transparent 65%);grid-template:minmax(0,1fr)/minmax(0,1fr)}
-.labstage img{mix-blend-mode:screen}
-.labstage button{border:1px solid #ff873c88;padding:12px 20px;border-radius:40px;background:#ff782115;margin:auto;font-weight:700}
-.labstage button:hover{background:#ff762133}
-.hint{color:#afb6c3;font-size:13px;margin-top:12px}
-#controls:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
-#controls label{margin:0;flex:1;min-width:140px;font-size:14px}
-#controls input{padding:0;accent-color:var(--o)}
 #porownanie,.duo,.safe{margin-top:42px;scroll-margin-top:16px}
 .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 16px}
 .metrics strong{display:block;font-size:clamp(38px,4vw,82px);margin:14px 0;line-height:1.2}
@@ -105,5 +78,5 @@ summary{cursor:pointer;font-weight:750}
 .examples a{border:1px solid #ffffff27;border-radius:20px;overflow:hidden;background:linear-gradient(110deg,#16191e,#08090b);display:grid;align-content:space-between}
 .examples img{width:100%;height:clamp(245px,27vw,465px);object-fit:contain;display:block}
 .examples span{display:block;padding:18px;border-top:1px solid #ffffff1a;font-weight:750}
-@media(max-width:900px){.exhibit,.metrics,.duo{grid-template-columns:minmax(0,1fr)}.labstage #view{height:clamp(185px,54vw,355px)}}
+@media(max-width:900px){.metrics,.duo{grid-template-columns:minmax(0,1fr)}.labstage #view{height:clamp(185px,54vw,355px)}}
 </style>
