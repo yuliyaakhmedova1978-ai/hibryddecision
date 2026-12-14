@@ -57,7 +57,27 @@ o.textContent=fields.every(x=>x.checkValidity()&&x.value!=='')?(i?500+a*200:a*b*
 box.oninput()
 })
 if($('#start'))$('#start').onclick=async e=>{
-let button=e.target;button.disabled=true
+let button=e.currentTarget;button.disabled=true;button.textContent="Ładowanie 3D…"
 try{(await import('./lab')).run($('#view'),$('#controls'));button.hidden=true}
 catch{(await import('./fallback')).fallback($('#view'),$('#controls'));button.hidden=true}
 }
+
+const library=$('#knowledge')
+if(library){
+ const field=library.querySelector('input')
+ field.oninput=()=>{
+ const terms=field.value.toLowerCase().trim().split(/\s+/)
+ let count=0
+ for(const a of library.querySelectorAll('.grid a')){
+ a.hidden=!terms.every(t=>a.textContent.toLowerCase().includes(t))
+ if(!a.hidden) count++
+ }
+ library.querySelector('output').textContent=count?'Wyniki: '+count:'Brak wyników. Spróbuj np. P0A80 lub Prius.'
+ }
+ field.oninput()
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('nav').classList.contains('open')){
+ $('#menu').click();$('#menu').focus()
+ }
+})

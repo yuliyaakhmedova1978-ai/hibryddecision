@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node tests/check.mjs",
-    "build": "astro build && pagefind --site dist"
+    "build": "astro build && mv dist/centrum-hybryd/index.html dist/centrum-hybryd.html && pagefind --site dist"
   },
   "keywords": [],
   "author": "",

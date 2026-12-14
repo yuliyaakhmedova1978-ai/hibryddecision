@@ -1,22 +1,25 @@
 ---
+import Lab from '../Lab.astro'
+import knowledge from '../knowledge.json'
 import Portal from '../Portal.astro'
 import {getKit} from '../kits'
 import Garage from '../Garage.astro'
 import {sections,items,codes,label,wa} from '../data'
 import '@fontsource-variable/manrope/index.css'
 import '../style.css'
-export function getStaticPaths(){return [undefined,...sections.map(s=>s[0])].map(slug=>({params:{slug}}))}
+export function getStaticPaths(){return [undefined,"centrum-hybryd",...sections.map(s=>s[0])].map(slug=>({params:{slug}}))}
 const id=Astro.params.slug
-const [,title,desc]=sections.find(s=>s[0]===id)||['','HIBRYD UNIVERSE','Baterie hybrydowe Toyota i Lexus']
+const [,title,desc]=id==="centrum-hybryd"?[id,"Centrum hybryd","Kody błędów, baterie i części Toyota i Lexus"]:sections.find(s=>s[0]===id)||['','HIBRYD UNIVERSE','Baterie hybrydowe Toyota i Lexus']
 ---
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="canonical" href={'https://hibryd.pl/'+(id?id+'/':'')}/><title>{id?title:'Regeneracja baterii hybrydowych Toyota i Lexus'} | HIBRYD DECISION Warszawa</title><meta name="description" content={desc+' — HIBRYD DECISION, Warszawa. Diagnostyka, regeneracja NiMH i modernizacja Li-ion dla Toyoty i Lexusa.'}/>
+<link rel="canonical" href={'https://hibryd.pl/'+(id==='centrum-hybryd'?id+'.html':id?id+'/':'')}/><title>{id?title:'Regeneracja baterii hybrydowych Toyota i Lexus'} | HIBRYD DECISION Warszawa</title><meta name="description" content={desc+' — HIBRYD DECISION, Warszawa. Diagnostyka, regeneracja NiMH i modernizacja Li-ion dla Toyoty i Lexusa.'}/>
 <link rel="icon" href="/icon.svg"/><link rel="manifest" href="/app.webmanifest"/><meta name="theme-color" content="#07080a"/></head>
 <body>
-<header><a class="brand" href="/"><img src="/icon.svg" width="44" height="44" alt=""/>HIBRYD<span>DECISION</span></a>
+<header><a translate="no" class="brand" href="/"><img src="/icon.svg" width="44" height="44" alt=""/>HIBRYD<span>DECISION</span></a>
 <nav><a class:list={{active:!id}} href="/">Start</a>{sections.slice(0,6).map(([k,t])=><a class:list={{active:k===id}} href={'/'+k+'/'}>{t}</a>)}</nav>
-<a class="contact" href="/kontakt/"><i data-lucide="phone"></i>Kontakt</a><button id="menu" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button></header>
+<button type="button" id="askHD" aria-haspopup="dialog" aria-label="Zapytaj HD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 11h2m1 0h2m1 0h2"/></svg><span>Zapytaj HD</span></button>
+<a class="contact" href="/kontakt/" aria-label="Kontakt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 3h4l2 5-2 2c1 3 3 5 6 6l2-2 5 2v4c0 3-9 1-14-4S1 3 4 3Z"/></svg><span>Kontakt</span></a><button id="menu" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></header>
 {!id?<main id="main">
 <section class="hero">
 <img class="heroimg" fetchpriority="high" src="/lc.webp" alt="Srebrny Lexus na tle świetlnego pierścienia"/>
@@ -39,7 +42,12 @@ const [,title,desc]=sections.find(s=>s[0]===id)||['','HIBRYD UNIVERSE','Baterie 
 <div class="grid">{items.map(([t,c,k],i)=><article id={'item'+i} data-type={k}>{getKit([0,1,2,3,4,5,7,null,null,null,6][i])&&<img loading="lazy" alt={'HybridServicePL · '+t} style="width:100%;height:160px;background:white;object-fit:contain;border-radius:12px;margin-bottom:16px" src={'/models/'+getKit([0,1,2,3,4,5,7,null,null,null,6][i]).images[0]+'.webp'}/>}<em>{k}</em><h2>{t}</h2><p>{c?c+' zł':'Cena na zapytanie'}</p><a href={wa(t+' '+k)}>Zapytaj na WhatsApp ↗</a></article>)}</div>
 <a href="https://allegro.pl/uzytkownik/HybridServicePL">Zobacz oferty na Allegro ↗</a></>}
 {id==='diagnostyka'&&<><p>Wybierz kod, aby otworzyć poradnik na hibryd.pl. Do konsultacji przygotuj model, rocznik i pełny raport z odczytu.</p><div class="grid">{codes.map(k=><a href={'https://hibryd.pl/'+k+'.html'}>{label(k)} ↗</a>)}</div><a href={wa('Diagnostyka HV')}>Umów diagnostykę ↗</a></>}
-{id==='lab'&&<><p>Model poglądowy pakietu 28 modułów NiMH. Przeciągnij, aby obrócić model.</p><div id="view"><img src="/t2.webp" alt="Wizualizacja modułów"/></div><button class="contact" id="start">Uruchom 3D</button><div hidden id="controls"><label>Rozstaw modułów <input type="range" min="0" max="100" value="0"/></label><button>Obróć o 45°</button></div></>}
+{id==='lab'&&<Lab/>}
+{id==='centrum-hybryd'&&<section id="knowledge">
+<p>Znajdź kod błędu, baterię lub część do swojej hybrydy. Wynik wyszukiwania nie zastępuje diagnostyki.</p>
+<label>Szukaj w bazie HIBRYD<input type="search" placeholder="P0A80, Prius, Lexus, NiMH…" /></label><output aria-live="polite"></output>
+<div class="grid">{knowledge.map(([name,url],i)=><a href={url}><small>{i<3?'Baterie':i<23?'Diagnostyka':'Oferta'} ↗</small>{name}</a>)}</div>
+<p><a href="/lab/">Li-ion a NiMH</a> · <a href="/news/">Aktualności</a> · <a href="https://www.toyota.pl/">Toyota Polska</a> · <a href="https://www.lexus-polska.pl/">Lexus Polska</a> · <a href="https://m.me/1494610230393510">Messenger</a></p></section>}
 {id==='narzedzia'&&<div class="grid"><article><h2>Koszt paliwa</h2>{['Dystans (km)','Spalanie (l/100 km)','Cena (zł/l)'].map((t,i)=><label>{t}<input type="number" step="any" min="0" value={[1000,5,6][i]}/></label>)}<output/></article><article><h2>Naprawa NiMH</h2><p>Diagnostyka z demontażem i montażem 500 zł + 200 zł za każdy wymieniony moduł. Szacunek dla pakietu 28 modułów.</p><label>Liczba modułów<input type="number" min="0" max="28" value="2"/></label><output/></article></div>}
 {id==='news'&&<><section id="wire"><select aria-label="Źródło wiadomości"><option value="">Wszystkie źródła</option><option>Toyota</option><option>Lexus</option><option>Motor1</option></select><small>Wczytywanie RSS…</small><div></div><button>Więcej wiadomości ↓</button></section><p>Z warsztatu HIBRYD DECISION</p><article><em>14.12.2026 · Portal</em><h2>Pakiet NiMH w Energy Lab</h2><p>Jak wygląda układ 28 modułów? W nowym widoku możesz obrócić pakiet i rozsunąć jego elementy.</p><a href="/lab/">Otwórz Energy Lab →</a></article><article><h2>Regeneracja czy wymiana baterii?</h2><p>Porównaj wycenę regeneracji z ceną kompletnego pakietu dla swojego modelu. Zapytaj, czy wycena obejmuje montaż i co obejmuje gwarancja.</p><a href="/narzedzia/">Policz koszt regeneracji →</a></article><a href="https://hibryd.pl/centrum-hybryd.html">Więcej poradników ↗</a></>}
 {id==='kontakt'&&<><p>HIBRYD DECISION · ul. Gładka 13a, Warszawa</p><div class="grid">{[['Zadzwoń +48 576 996 964','tel:+48576996964'],['Trasa do serwisu','https://maps.google.com/maps?cid=5349605897833353694'],['WhatsApp',wa('Serwis HV')],['Floty i warsztaty',wa('Współpraca dla flot i warsztatów')],['Facebook','https://www.facebook.com/1494610230393510'],['TikTok','https://www.tiktok.com/@hibryd.pl']].map(([t,u])=><a href={u}>{t} ↗</a>)}</div></>}

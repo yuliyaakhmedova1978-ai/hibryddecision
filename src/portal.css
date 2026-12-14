@@ -1,4 +1,4 @@
-#askHD{position:fixed;bottom:18px;right:18px;z-index:12;padding:13px 19px;background:#15191ef5;border:1px solid #ff7e33;border-radius:32px;font-size:14px;font-weight:750;color:#ff974b;box-shadow:0 6px 25px #0007}
+#askHD{padding:13px 19px;background:#15191ef5;border:1px solid #ff7e33;border-radius:32px;font-size:14px;font-weight:750;color:#ff974b;box-shadow:0 6px 25px #0007}
 #agent{margin:auto 16px 16px auto;width:min(395px,calc(100vw - 32px));padding:20px;background:#101319;border:1px solid #ffffff30;color:white;border-radius:22px}
 #agent::backdrop{background:#0007}
 .topHD,#ideas{display:flex;align-items:center;justify-content:space-between}
@@ -20,7 +20,36 @@
 #wire div a:hover{border-color:var(--o)}
 #wire em{font-size:14px}
 #wire button[hidden]{display:none}
-footer{padding-bottom:90px}
+
 
 .linksHD{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:14px}
 footer{flex-wrap:wrap;gap:18px}
+
+body>header{gap:12px;min-height:74px;height:auto;padding-block:12px;flex-wrap:wrap}
+header .brand,header .contact,header #menu,header #askHD{flex:none;white-space:nowrap;margin:0}
+header nav{gap:clamp(12px,1.36vw,30px);justify-content:space-evenly;flex:1;min-width:0}
+header nav a{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+header #askHD{position:static;display:flex;align-items:center;gap:7px;padding:11px 15px;box-shadow:none}
+header #askHD:hover{background:#352010}
+footer#kontakt{height:auto;min-height:100px;padding-block:26px;gap:14px}
+footer#kontakt .linksHD{margin:10px 0 0;gap:8px 18px}
+footer#kontakt a[href^="tel"]{white-space:nowrap;color:var(--o);font-size:18px;font-weight:800;padding:10px 0}
+#knowledge input{border:1px solid #ffffff27;border-radius:20px;padding:18px}
+#knowledge .grid a{color:white;display:grid;align-content:start;gap:15px;overflow-wrap:anywhere}
+#knowledge .grid a[hidden]{display:none}
+#knowledge small{color:var(--o);font-size:12px}
+#agent{max-height:90dvh;overflow:auto}
+@media(max-width:1340px){
+ header nav{display:none}
+ header nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;padding:24px;background:#101114;gap:20px;justify-content:start;max-height:75dvh;overflow:auto}
+ header #menu{display:flex;padding:9px}
+ header #askHD{margin-left:auto}
+}
+@media(max-width:760px){
+ body>header{gap:6px;min-height:64px;padding:10px 4vw}
+ header #askHD span{display:none}
+ header #askHD,header .contact,header #menu{height:40px;min-width:40px;justify-content:center;padding:8px}
+ header .contact svg{display:block}
+}
+@media(max-width:430px){header .contact span{display:none}}
+@media(max-width:335px){header .brand{font-size:12px}header{gap:3px}}

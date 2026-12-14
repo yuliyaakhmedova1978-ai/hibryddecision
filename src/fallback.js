@@ -14,7 +14,7 @@ export function fallback(view,controls){
  }
  let angle=-32,tilt=-24,drag
  function draw(){
- scene.style.transform='scale('+Math.min(2,view.clientWidth/550)+') rotateX('+tilt+'deg) rotateY('+angle+'deg)'
+ scene.style.transform='scale('+Math.min(view.clientHeight/245,view.clientWidth/(365+controls.querySelector('input').value*2.35))+') rotateX('+tilt+'deg) rotateY('+angle+'deg)'
  Array.from(scene.children).forEach((el,i)=>el.style.transform='translateX('+(i-13.5)*(9+controls.querySelector('input').value*.08)+'px)')
  }
  view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]}

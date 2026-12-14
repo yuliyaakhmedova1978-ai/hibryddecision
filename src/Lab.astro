@@ -1,0 +1,109 @@
+---
+import {wa} from './data'
+const metrics=[
+ ['Masa baterii','−12 kg','Lżejszy i mniejszy pakiet mieści się pod tylną kanapą.'],
+ ['Prąd ładowania','+100%','Przy hamowaniu bateria może przyjąć większy prąd. Ilość odzyskanej energii zależy też od warunków jazdy.'],
+ ['Prąd rozładowania','+50%','Przy przyspieszaniu bateria może dostarczyć większy prąd do napędu. Nie oznacza to wzrostu mocy auta o 50%.']
+]
+---
+<section class="labHD">
+ <div class="exhibit">
+  <div class="intro">
+   <small>Toyota · Lexus</small>
+   <h2>Co daje zmiana<br/> z NiMH na <span>Li-ion?</span></h2>
+   <p>Mniejsza masa, większy prąd ładowania i więcej wsparcia przy ruszaniu. Zobacz, co zmieniła Toyota w Yarisie Hybrid.</p>
+   <a class="contact" href="#porownanie">Porównaj baterie ↓</a>
+  </div>
+  <div class="labstage">
+   <div id="view"><img src="/t2.webp" alt="Ilustracja rozłożonych modułów baterii"/></div>
+   <button id="start">◈　Uruchom model 3D</button>
+   <div hidden id="controls">
+    <label>Rozstaw modułów<input type="range" min="0" max="100" value="12"/></label>
+    <button>Obróć o 45°</button>
+   </div>
+   <div class="hint">Model 3D · 28 modułów NiMH · schemat poglądowy</div>
+  </div>
+ </div>
+ <div id="porownanie">
+  <small>Yaris Hybrid · 2020</small>
+  <h2>Dwie generacje, dwie baterie</h2>
+  <p>Toyota porównała fabryczną baterię Li-ion z NiMH poprzedniej generacji. Te wartości dotyczą Yarisa, a nie zestawu do modernizacji innego auta.</p>
+  <div class="metrics">
+   {metrics.map(([title,value,copy],i)=><div>
+    <b>{title}</b><strong>{value}</strong>
+    {i===0?<div class="mass">120 ogniw NiMH → 48 ogniw Li-ion</div>:<div class="bars"><div>NiMH <i style={'width:'+(i===1?50:66.67)+'%'}></i></div><div>Li-ion <i></i></div></div>}
+    <p>{copy}</p>
+   </div>)}
+  </div>
+  <a href="https://newsroom.toyota.eu/the-all-new-toyota-yaris/">Dane producenta · Toyota Europe ↗</a>
+ </div>
+ <div class="duo">
+  <div><small>Panasonic</small><h2>Skąd pochodzą ogniwa?</h2>
+   <p>Panasonic potwierdza zastosowanie swoich pryzmatycznych ogniw litowo-jonowych w napędzie Priusa PHV z 2012 i 2017 roku.</p>
+   <p>Przy modernizacji poproś o oznaczenia ogniw, dokumentację pochodzenia i wyniki testów pakietu. Oryginalne ogniwa nie oznaczają fabrycznej homologacji całej przeróbki.</p>
+   <a href="https://news.panasonic.com/global/press/en170228-3">Komunikat Panasonic ↗</a>
+  </div>
+  <div><small>NiMH czy Li-ion?</small><h2>Kiedy warto zostać przy NiMH?</h2>
+   <p>Li-ion pozwala zmieścić dużo energii w lekkim pakiecie. NiMH dobrze znosi intensywną pracę, ale ma wyższe samorozładowanie.</p>
+   <p>Jeśli większość modułów nadal ma zbliżoną pojemność i dobrze pracuje pod obciążeniem, porównaj koszt naprawy NiMH z ceną modernizacji. Sam wiek baterii nie przesądza o wymianie.</p>
+   <a href="https://afdc.energy.gov/vehicles/electric-batteries">Porównanie technologii · U.S. DOE ↗</a>
+  </div>
+ </div>
+ <section class="examples">
+  <small>HybridServicePL · Allegro</small><h2>Jak wyglądają nasze baterie?</h2>
+  <div class="duo">
+   <a href="/market/#item1"><img src="/models/pack-full.webp" loading="lazy" alt="Otwarta bateria z pomarańczowymi osłonami i pokrywą obok"/><span>Li-ion · Toyota Prius III ↗</span></a>
+   <a href="/market/#item6"><img src="/models/al47_0.webp" loading="lazy" alt="Kaseta z 28 modułami NiMH"/><span>NiMH · kaseta 28 modułów ↗</span></a>
+  </div>
+  <p>Zdjęcia z naszych ofert. Przed zakupem potwierdź zgodność z autem po VIN.</p>
+ </section>
+ <section class="safe">
+  <small>Bezpieczeństwo HV</small>
+  <h2>Co chroni baterię Li-ion?</h2>
+  <p>O bezpieczeństwie decyduje cały układ. Uszkodzenie ogniwa, przeładowanie lub przegrzanie mogą wywołać niekontrolowany wzrost temperatury. Badania opisują sposoby ograniczania ryzyka, ale nie potwierdzają bezpieczeństwa konkretnego zestawu.</p>
+  <details open><summary>01　Sterowanie i zabezpieczenia</summary><p>Układ zarządzania baterią (BMS) powinien monitorować napięcia, prąd i temperatury oraz reagować na przekroczenie limitów właściwych dla danych ogniw. Sam pomiar temperatury może nie wykryć każdej awarii na czas.</p><a href="https://www.mdpi.com/1996-1073/19/3/858">Przegląd metod wykrywania przegrzania · Energies ↗</a></details>
+  <details><summary>02　Chłodzenie pakietu</summary><p>Sprawne chłodzenie pomaga ograniczyć przegrzewanie i różnice temperatur między ogniwami. Po zmianie konstrukcji pakietu trzeba ocenić, czy nadal działa skutecznie pod obciążeniem.</p><a href="https://www.mdpi.com/2313-0105/11/7/275">Badania nad zarządzaniem temperaturą · Batteries ↗</a></details>
+  <details><summary>03　Co sprawdzić przed montażem?</summary><p>Poproś serwis o sprawdzenie wersji auta po VIN, zgodności sterownika, zabezpieczeń, izolacji i chłodzenia. Ustal zakres testów pod obciążeniem oraz pisemne warunki gwarancji. Prace przy wysokim napięciu powierz wykwalifikowanemu serwisowi.</p></details>
+  <a class="contact" href={wa('Porównanie naprawy NiMH i modernizacji Li-ion')}>Zapytaj o swoją hybrydę ↗</a>
+ </section>
+</section>
+<style>
+body .page:has(.labHD){padding-top:2vw}
+body .page:has(.labHD)>h1{font-size:clamp(30px,3vw,60px);margin:18px 0}
+.exhibit,.duo,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exhibit,.metrics>div,.duo>div,.safe{background:linear-gradient(120deg,#15191f,#090b10);border:1px solid #ffffff24;border-radius:24px;padding:clamp(20px,2.4vw,48px)}
+.exhibit{grid-template-columns:4fr 6fr;align-items:center;background:radial-gradient(ellipse at 82% 55%,#59230d69,transparent 46%),linear-gradient(125deg,#16191e,#030406 62%);overflow:hidden}
+.labHD h2{margin:18px 0;line-height:1.13;text-wrap:balance}
+.intro h2{font-size:clamp(32px,3.8vw,82px)}
+.intro span,.metrics strong{color:var(--o)}
+.labHD p{font-size:clamp(16px,1.08vw,21px);line-height:1.65;max-width:76ch;margin:16px 0}
+.labHD .contact{color:black;margin:24px 0 0;text-decoration:none}
+.labstage{min-width:0;text-align:center}
+.labstage #view{height:clamp(270px,25vw,560px);margin:0;background:radial-gradient(ellipse at 50% 70%,#ff670f1a,transparent 65%);grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.labstage img{mix-blend-mode:screen}
+.labstage button{border:1px solid #ff873c88;padding:12px 20px;border-radius:40px;background:#ff782115;margin:auto;font-weight:700}
+.labstage button:hover{background:#ff762133}
+.hint{color:#afb6c3;font-size:13px;margin-top:12px}
+#controls:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+#controls label{margin:0;flex:1;min-width:140px;font-size:14px}
+#controls input{padding:0;accent-color:var(--o)}
+#porownanie,.duo,.safe{margin-top:42px;scroll-margin-top:16px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 16px}
+.metrics strong{display:block;font-size:clamp(38px,4vw,82px);margin:14px 0;line-height:1.2}
+.bars,.mass{min-height:60px;font-size:14px;display:grid;align-content:center;gap:6px}
+.bars div{display:grid;grid-template-columns:48px 1fr;align-items:center}
+.bars i{display:block;height:8px;border-radius:8px;background:#6aceff}
+.bars div+div i{background:linear-gradient(90deg,#ff4a00,#ffa24e)}
+.duo>div:first-child{background:linear-gradient(115deg,#161b23,#081522)}
+.safe{background:radial-gradient(ellipse at 100% 0,#133047,transparent 60%),#0c0f13}
+.safe small{color:#68caff}
+details{border-top:1px solid #ffffff28;padding:18px 0}
+summary{cursor:pointer;font-weight:750}
+.labHD{overflow-wrap:anywhere}
+.examples{margin-top:42px}
+.examples .duo{margin-top:18px}
+.examples a{border:1px solid #ffffff27;border-radius:20px;overflow:hidden;background:linear-gradient(110deg,#16191e,#08090b);display:grid;align-content:space-between}
+.examples img{width:100%;height:clamp(245px,27vw,465px);object-fit:contain;display:block}
+.examples span{display:block;padding:18px;border-top:1px solid #ffffff1a;font-weight:750}
+@media(max-width:900px){.exhibit,.metrics,.duo{grid-template-columns:minmax(0,1fr)}.labstage #view{height:clamp(185px,54vw,355px)}}
+</style>
