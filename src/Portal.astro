@@ -1,0 +1,12 @@
+---
+import './portal.css'
+---
+<button id="askHD" aria-haspopup="dialog">✦ Zapytaj HD</button>
+<dialog id="agent" aria-label="Asystent HIBRYD">
+<div class="topHD"><b>HIBRYD <em>AI</em></b><button id="leaveHD" aria-label="Zamknij czat">×</button></div>
+<small>Lokalny asystent katalogu · odpowiedzi po polsku</small>
+<div id="historyHD" role="log"><p>Jak mogę pomóc? Podaj model i rocznik lub zapytaj o koszt naprawy.</p></div>
+<div id="ideas">{['Cena Prius III','Regeneracja','Zdjęcia 3D','Kontakt'].map(x=><button>{x}</button>)}</div>
+<form id="sendHD"><input aria-label="Wiadomość" placeholder="Napisz pytanie…" maxlength="300" required autocomplete="off"/><button aria-label="Wyślij">↑</button></form>
+</dialog>
+<script src="./portal.js"></script>
