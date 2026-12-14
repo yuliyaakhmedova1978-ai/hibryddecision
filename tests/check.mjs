@@ -62,3 +62,14 @@ for(const f of fleet)for(const v of f.versions){
 assert.equal(new Set(fleet.map(f=>f.id)).size,fleet.length)
 console.log('Europe',fleet.filter(f=>f.versions.some(v=>!v.us)).length,fleet.flatMap(f=>f.versions.filter(v=>!v.us)).length)
 console.log({supported,models:files.size,offers:offers.size})
+import {lookup} from '../src/atlas.js'
+const photos=JSON.parse(readFileSync('src/photos.json'))
+const profiles=fleet.flatMap(f=>f.versions.map(v=>lookup(f,v)))
+const used=new Set(profiles.flatMap(p=>[p.body,p.cabin]).filter(id=>id!=null))
+for(const id of used){
+ const [author,license,,source]=photos[id]
+ assert.ok(author&&license&&source.startsWith('https://commons.wikimedia.org/'))
+ assert.equal(readFileSync('public/gallery/'+id+'.webp').toString('ascii',8,12),'WEBP')
+}
+console.log('Photos',used.size,'Unused',Object.keys(photos).filter(x=>!used.has(+x)))
+for(const field of ['body','cabin','zone','link'])console.log(field,profiles.filter(p=>p[field]!=null).length)

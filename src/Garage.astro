@@ -13,8 +13,10 @@ import './garage.css'
 <canvas tabindex="0" aria-label="Widok samochodu. Strzałki obracają widok, plus i minus zmieniają powiększenie."></canvas>
 <div class="hud"><small id="series"></small><b id="carname"></b></div>
 <div class="tools"><button id="full" aria-label="Pełny ekran">⛶</button><button id="spin" aria-pressed="false" aria-label="Obrót automatyczny">▷</button><button id="plus" aria-label="Przybliż">+</button><button id="minus" aria-label="Oddal">−</button><button id="reset" aria-label="Przywróć widok">↺</button></div>
-<div class="modes"><button aria-pressed="true">Karoseria</button><button aria-pressed="false">Rentgen HV</button><button aria-pressed="false">Wnętrze</button></div>
+<div class="modes"><button aria-pressed="true">Karoseria</button><button aria-pressed="false">Rentgen HV</button><button aria-pressed="false">Wnętrze 3D</button><button aria-pressed="false" hidden>Foto</button></div>
 </div>
+<div id="mediaHD" hidden><div id="choices"></div><span id="attribution"></span></div>
+<div id="locationHD" hidden><b id="whereHD"></b><span id="limitsHD"></span><a id="ergHD" target="_blank" rel="noopener">Otwórz schemat producenta ↗</a></div>
 <section id="atlas" hidden>
 <button id="cover"><img alt=""/><span></span></button>
 <button data-doc="pcu"><img loading="lazy" src="/models/pcu.png" alt=""/><span>Falownik · PCU</span></button>

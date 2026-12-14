@@ -1,6 +1,6 @@
 import {battery} from './pack.js'
 // Orthographic projection. Coordinates: longitudinal, height, lateral.
-export function drawCar(g,{w,h,az,el,zoom,paint,shape,layers,xray,alpha,mesh,moving,focus,kit}){
+export function drawCar(g,{w,h,az,el,zoom,paint,shape,layers,info={},xray,alpha,mesh,moving,focus,kit}){
  const c=Math.cos(az),s=Math.sin(az),v=Math.sin(el),u=Math.cos(el)
  const scale=focus?Math.min(w*.69,h*.82)*zoom:Math.min(w*(shape==="p"?.146:.154),h*.28,h*.65/(1.85*u+5.25*v))*zoom
  const tall='svp'.includes(shape),van=shape==='v',pickup=shape==='p',coupe=shape==='c'
@@ -124,10 +124,20 @@ export function drawCar(g,{w,h,az,el,zoom,paint,shape,layers,xray,alpha,mesh,mov
  }
  function inside(){
  seats()
- if(layers[2])for(let f of [-1,1])line([[-1.42,.51,.24+f*.045],[-.89,.31,f*.045],[.55,.31,f*.045],[kit?kit.center:.95,.49,(kit?-.38:.21)+f*.045]],'#ff7617',Math.max(2,scale*.038),12)
- if(layers[0]&&kit)battery({path,line,s,c,scale,focus,kit})
+ const center=info.center??kit?.center??.94,sideHV=info.side||0
+ const height=info.zone==='rear'?.62:info.zone==='console'?.44:.42
+ if(layers[2])for(let f of [-1,1]){
+ const z=sideHV+f*.032
+ const route=[[-1.42,.8,.24+f*.032],[-1.13,.34,.21+f*.032],[-.84,.245,z],[center-.38,.245,z],[center-.27,height-.04,z],[center,height,z]]
+ line(route,'#592505',Math.max(3,scale*.048))
+ line(route,'#ff7915',Math.max(2,scale*.027),6)
+ }
+ if(layers[0]&&kit)battery({path,line,s,c,scale,focus,kit:{...kit,baseY:height}})
  else if(layers[0]){
- battery({path,line,s,c,scale,focus,kit:{key:1,center:.94}})
+ const consolePack=info.zone==='console',l=consolePack?.82:.48,b=consolePack?.3:1.12
+ block(center,height,0,l,.14,b,'#9babb7')
+ for(let j=-5;j<=5;j++)line([[center-l*.42,height+.006,j*b*.08],[center+l*.42,height+.006,j*b*.08]],'#536579',1.45)
+ block(center,height+.016,0,.115,.01,.16,'#ff8422')
  }
  if(layers[3]!==false){
  block(-1.38,.81,-.27,.61,.52,.45,'#596778')
@@ -176,8 +186,8 @@ export function drawCar(g,{w,h,az,el,zoom,paint,shape,layers,xray,alpha,mesh,mov
  g.fillStyle='#061322ee';g.fillRect(a,b,size,24)
  g.fillStyle=color;g.fillText(text,a+9,b+16)
  }
- if(layers[0])label([kit?kit.center:.94,.58,0],kit?'HD '+kit.kind:'Przykład HV',kit?'#ff8b38':'#7ce0ff',-66)
+ if(layers[0])label([info.center??kit?.center??.94,.51,0],kit?'HD '+kit.kind:info.zone?'Bateria HV':'Przykład HV',kit?'#ff8b38':'#7ce0ff',-66)
  if(layers[1])label([-1.39,.925,.22],'Falownik','#84ffcd',-70)
- if(layers[2])label([0,.31,0],'Przewody','#ff9141',32)
+ if(layers[2])label([-.4,.245,info.side||0],'Przewody','#ff9141',32)
  }
 }

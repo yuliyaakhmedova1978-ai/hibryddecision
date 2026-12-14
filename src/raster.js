@@ -1,8 +1,8 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 // GLB geometry stays local. Rasterize the orthographic view with a depth buffer
 // so phones without WebGL get identical camera controls and HV registration.
-export async function loadMesh({file,axes=[1,2,3],length=4.46,light=1,wheels}){
- const {scene}=await new GLTFLoader().loadAsync('/models/'+file+'.glb')
+export async function loadMesh({file,axes=[1,2,3],length=4.46,light=1,wheels,cockpit}){
+ const {scene}=cockpit?{scene:cockpit}:await new GLTFLoader().loadAsync('/models/'+file+'.glb')
  scene.updateMatrixWorld(true)
  const meshes=[],min=[Infinity,Infinity,Infinity],max=min.map(x=>-x),maps=new Map()
  scene.traverse(obj=>{

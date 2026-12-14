@@ -22,7 +22,7 @@ CARS={
  'auris2':(4.33,1.76,1.46,2.60,.925,.317,.9,.253,.46,.792,.945,.691)}
 def mesh(name,config):
  L,W,H,wb,oh,r,belt,base,a,b,tail,nose=config
- lexus=name=='ct200' or (name.startswith('hd-') and int(name[3:])>=56)
+ lexus=(name.startswith('gen-') and int(name.split('-')[1])>=56) or name=='ct200' or (name.startswith('hd-') and int(name[3:])>=56)
  sport=name in ('hd-0','hd-1','hd-15','hd-62','hd-63','hd-65')
  suv=H>1.55
  R=W/2

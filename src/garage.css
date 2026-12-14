@@ -105,3 +105,13 @@
 #hvcard details{border-top:1px solid #ffffff20;padding:14px 0;line-height:1.5}
 #hvcard summary{cursor:pointer;font-weight:700}
 @media(max-width:800px){.hvgrid{grid-template-columns:1fr}.hvgrid>div{padding:14px}}
+#garage [hidden]{display:none!important}
+#mediaHD,#locationHD{padding:18px 22px;display:grid;gap:10px;background:linear-gradient(115deg,#18212e,#0f1014);font-size:15px;color:#c3d0db;line-height:1.5}
+#mediaHD a,#locationHD a{color:#ff994e}
+#locationHD b{font-size:19px;color:white}
+#choices{display:flex;gap:9px}
+#choices button{padding:9px 18px;border-radius:22px;border:1px solid #ffffff44}
+#choices button[aria-pressed=true]{background:#ff7622;color:black}
+#attribution{font-size:13px;overflow-wrap:anywhere}
+#garage .modes button{padding:10px 15px}
+@media(max-width:540px){#garage .modes button{font-size:12px;padding:10px 7px}.modes{max-width:99%}}

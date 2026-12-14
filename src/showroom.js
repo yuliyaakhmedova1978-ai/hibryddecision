@@ -1,3 +1,4 @@
+import generations from './generations.js'
 const models={
  "p4": {
   "file": "prius",
@@ -187,6 +188,8 @@ function original(file,title,length){
 }
 import envelopes from './envelopes.js'
 export function identify(f,v,year){
+ const variant=generations[f.id+"-"+f.versions.indexOf(v)]
+ if(variant)return original(variant[0],f.model+" "+v.name,variant[1])
  const known=sourceModel(f,v,year)
  if(known)return known
  const [file,L]=envelopes[f.model]

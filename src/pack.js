@@ -1,6 +1,6 @@
 // Open housing, orange twin banks and electronics based on HybridServicePL photos.
 export function battery({path,line,s,c,scale,focus,kit}){
- const center=focus?0:kit.center,Z=focus?0:.01,Y=focus?.51:.48
+ const center=focus?0:kit.center,Z=focus?0:.01,Y=focus?.51:(kit.baseY??.48)
  function p(x,y,z){
  const width=kit.key===2?.75:kit.key===6?1.15:1
  return [x+center,Y+y,Z+z*width]

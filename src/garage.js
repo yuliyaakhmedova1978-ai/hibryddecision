@@ -1,3 +1,4 @@
+import {lookup} from './atlas.js'
 import {profile,sources} from './hybrid.js'
 import {packFor} from './kits.js'
 import {identify} from './showroom'
@@ -63,7 +64,7 @@ function change(){
  const f=current(),v=f.versions[version.value]
  system(f,v)
  sync()
- view.car(identify(f,v,+year.value),packFor(f,v))
+ view.car(identify(f,v,+year.value),packFor(f,v),lookup(f,v))
  $('series').textContent=f.brand+' / '+year.value
  $('carname').textContent=f.model+' '+v.name
  $('selection').textContent=make.value+' '+$('carname').textContent+' · '+year.value
