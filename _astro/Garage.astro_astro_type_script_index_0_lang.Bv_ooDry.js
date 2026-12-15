@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/garage.CGvsL_cZ.js","_astro/hybrid.CP6JtPN5.js","_astro/data.D08iW9i9.js","_astro/preload-helper.C_TS3VOc.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.C_TS3VOc.js";document.querySelector(`#garage`)&&e(()=>import(`./garage.CGvsL_cZ.js`),__vite__mapDeps([0,1,2,3]));
